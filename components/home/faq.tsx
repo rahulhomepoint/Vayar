@@ -26,6 +26,7 @@ const faqs = [
   },
 ]
 
+// Phones show the kitchen photo above the questions; from lg up it sits to the right.
 export default function Faq() {
   return (
     <section id="faq" className="grid scroll-mt-20 bg-[#F4F2EE] text-ink lg:grid-cols-[61%_39%]">
@@ -50,7 +51,8 @@ export default function Faq() {
         </Accordion>
 
         <Link
-          href="#quote"
+          href="/contact"
+          data-enquire=""
           className="mt-10 inline-flex items-center gap-3 rounded-lg bg-brand px-6 py-3 text-xl font-medium text-white transition-colors hover:bg-brand-dark sm:text-2xl"
         >
           Still unsure? Talk to an expert <ArrowRight className="h-6 w-6" />
@@ -58,7 +60,7 @@ export default function Faq() {
       </div>
 
       <div
-        className="min-h-[360px] bg-cover bg-[70%_center]"
+        className="fade-edges max-lg:order-first min-h-[360px] bg-cover bg-[70%_center]"
         style={{ backgroundImage: "url(/images/home/faq-kitchen.webp)" }}
         role="img"
         aria-label="Vayar chimney installed in a warm Indian kitchen"

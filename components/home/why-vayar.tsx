@@ -28,7 +28,7 @@ export default function WhyVayar() {
   return (
     <section id="about" className="grid scroll-mt-20 bg-ink-soft text-white lg:grid-cols-[51%_49%]">
       <div
-        className="min-h-[320px] bg-cover bg-center sm:min-h-[480px]"
+        className="fade-edges min-h-[320px] bg-cover bg-center sm:min-h-[480px]"
         style={{ backgroundImage: "url(/images/home/feature.jpg)" }}
         role="img"
         aria-label="Close-up of a Vayar curved-glass chimney with lights on"

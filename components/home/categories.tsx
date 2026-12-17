@@ -20,19 +20,21 @@ export function SectionHeading({
   )
 }
 
-const cards = [
+// Pipe systems have no shop page yet, so that card opens the enquiry popup.
+const cards: { title: string; body: string; cta: string; href: string; image: string; enquire?: string }[] = [
   {
     title: "Kitchen chimneys",
     body: "Powerful, efficient chimneys for smoke-free kitchens.",
     cta: "Shop kitchen chimneys",
-    href: "/products",
+    href: "/#featured",
     image: "/images/home/cat-chimney.webp",
   },
   {
     title: "Pipe systems",
     body: "Aluminum and flexible ducting for reliable air movement.",
-    cta: "Shop pipe systems",
-    href: "/products",
+    cta: "Enquire about pipe systems",
+    href: "/contact",
+    enquire: "Pipe systems",
     image: "/images/home/cat-pipes.webp",
   },
 ]
@@ -46,7 +48,12 @@ export default function Categories() {
 
       <div className="mx-auto mt-12 grid max-w-[1280px] gap-3 px-5 sm:px-5 md:grid-cols-2 lg:grid-cols-[46fr_29.5fr_22.5fr]">
         {cards.map((card) => (
-          <Link key={card.title} href={card.href} className="group flex flex-col bg-[#F4F4F2]">
+          <Link
+            key={card.title}
+            href={card.href}
+            data-enquire={card.enquire}
+            className="group flex flex-col bg-[#F4F4F2]"
+          >
             <div className="aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-[356px]">
               <img
                 src={card.image}
@@ -66,6 +73,7 @@ export default function Categories() {
 
         <Link
           href="/contact"
+          data-enquire="Custom fabrication"
           className="group flex min-h-[540px] flex-col bg-[#F55301] bg-[length:auto_62%] lg:min-h-[480px] lg:bg-contain bg-center bg-no-repeat p-6 text-white md:col-span-2 lg:col-span-1"
           style={{ backgroundImage: "url(/images/home/cat-fabrication.webp)" }}
         >

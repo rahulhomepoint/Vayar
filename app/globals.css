@@ -82,3 +82,12 @@
     left: 0;
   }
 }
+
+/* Fades a photo layer into its section's background colour at the top and bottom
+   edges, so the blends between homepage sections meet a flat colour, not a photo edge. */
+.fade-edges {
+  mask-image: linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent);
+}
+.fade-edges-top {
+  mask-image: linear-gradient(to bottom, transparent, #000 96px);
+}

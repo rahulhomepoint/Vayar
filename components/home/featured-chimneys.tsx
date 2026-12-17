@@ -2,75 +2,46 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ArrowRight, Star, StarHalf } from "lucide-react"
-
-type Filter = "all" | "wall" | "auto" | "60" | "90"
-
-const filters: { id: Filter; label: string }[] = [
-  { id: "all", label: "All chimneys" },
-  { id: "wall", label: "Wall-mounted" },
-  { id: "auto", label: "Auto-clean" },
-  { id: "60", label: "60 cm" },
-  { id: "90", label: "90 cm" },
-]
+import { ArrowRight } from "lucide-react"
 
 const chimneys = [
   {
-    name: "Vayar Aurix 60",
-    type: "Curved-glass",
-    tags: ["wall", "60"],
-    body: "Elegant curved-glass design with push-button controls and efficient smoke extraction.",
-    rating: 4.5,
-    reviews: 1248,
+    name: "Vayar Aurix",
+    type: "Disco",
+    body: "Curved-glass chimney with a lit display panel and push-button controls.",
+    mrp: 23999,
     image: "/images/home/chimney-aurix.webp",
   },
   {
-    name: "Vayar Zenix 90",
-    type: "Wall-mounted",
-    tags: ["wall", "90"],
-    body: "Wide 90 cm coverage with touch controls and powerful suction for larger kitchens.",
-    rating: 4.6,
-    reviews: 2317,
-    image: "/images/home/chimney-zenix.webp",
+    name: "Vayar Elix",
+    type: "Piano",
+    body: "Curved-glass chimney with piano-key push buttons, supplied with a flexible exhaust duct.",
+    mrp: 25999,
+    image: "/images/home/chimney-elix.webp",
   },
   {
-    name: "Vayar Evox 90",
-    type: "Auto-clean",
-    tags: ["wall", "auto", "90"],
-    body: "Hassle-free auto-clean with a digital display and long-lasting performance.",
-    rating: 4.7,
-    reviews: 3104,
+    name: "Vayar Evox",
+    type: "BLDC",
+    body: "Energy-efficient BLDC motor with a digital display and touch controls.",
+    mrp: 29999,
     image: "/images/home/chimney-evox.webp",
+  },
+  {
+    name: "Vayar Zenix",
+    type: "Touch/Motion",
+    body: "Touch panel with motion control for easy, hands-free operation while you cook.",
+    mrp: 27999,
+    image: "/images/home/chimney-zenix.webp",
   },
 ]
 
-function Rating({ value, count }: { value: number; count: number }) {
-  return (
-    <div className="flex items-center gap-2 text-[15px] text-white/90">
-      <span className="flex text-brand" aria-hidden>
-        {[1, 2, 3, 4, 5].map((i) =>
-          value >= i ? (
-            <Star key={i} className="h-4 w-4 fill-current" />
-          ) : value >= i - 0.5 ? (
-            <StarHalf key={i} className="h-4 w-4 fill-current" />
-          ) : (
-            <Star key={i} className="h-4 w-4 text-white/30" />
-          ),
-        )}
-      </span>
-      <span>
-        {value} ({count.toLocaleString("en-IN")})
-      </span>
-      <span className="sr-only">
-        Rated {value} out of 5 from {count} reviews
-      </span>
-    </div>
-  )
-}
+const filters = ["All chimneys", ...chimneys.map((c) => c.type)]
+
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`
 
 export default function FeaturedChimneys() {
-  const [active, setActive] = useState<Filter>("all")
-  const visible = chimneys.filter((c) => active === "all" || c.tags.includes(active))
+  const [active, setActive] = useState(filters[0])
+  const visible = chimneys.filter((c) => active === filters[0] || c.type === active)
 
   return (
     <section id="featured" className="scroll-mt-20 bg-ink py-10 text-white">
@@ -83,24 +54,24 @@ export default function FeaturedChimneys() {
         <h2 className="mt-6 font-heading text-4xl font-bold sm:text-[56px] sm:leading-tight">Featured chimneys</h2>
         <p className="mt-1 text-lg text-white/75 sm:text-2xl">Designed for powerful, quieter kitchens.</p>
 
-        <div className="mt-8 flex flex-wrap gap-4" role="group" aria-label="Filter chimneys">
+        <div className="mt-8 flex flex-wrap gap-3 sm:gap-4" role="group" aria-label="Filter chimneys">
           {filters.map((f) => (
             <button
-              key={f.id}
-              onClick={() => setActive(f.id)}
-              aria-pressed={active === f.id}
-              className={`rounded-sm border px-6 py-2 text-[17px] transition-colors ${
-                active === f.id
+              key={f}
+              onClick={() => setActive(f)}
+              aria-pressed={active === f}
+              className={`rounded-sm border px-5 py-2 text-[17px] transition-colors sm:px-6 ${
+                active === f
                   ? "border-brand bg-brand font-semibold text-white"
                   : "border-white/60 text-white/90 hover:border-white hover:bg-white/5"
               }`}
             >
-              {f.label}
+              {f}
             </button>
           ))}
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {visible.map((c) => (
             <article
               key={c.name}
@@ -113,28 +84,26 @@ export default function FeaturedChimneys() {
                 <img
                   src={c.image}
                   alt={c.name}
-                  className="absolute left-1/2 top-0 w-[80%] -translate-x-1/2 drop-shadow-[0_18px_22px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:-translate-y-1"
+                  className="absolute left-1/2 top-0 max-h-[80%] w-[80%] -translate-x-1/2 object-contain object-top drop-shadow-[0_18px_22px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:-translate-y-1"
                 />
               </div>
               <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
                 <p className="text-sm uppercase tracking-[0.12em] text-white/65">{c.type}</p>
                 <h3 className="mt-1 font-heading text-2xl font-semibold">{c.name}</h3>
                 <p className="mt-2 text-[15px] leading-snug text-white/80">{c.body}</p>
-                <div className="mt-3">
-                  <Rating value={c.rating} count={c.reviews} />
-                </div>
+                <p className="mt-auto pt-4 font-heading text-2xl font-bold">
+                  {inr(c.mrp)} <span className="text-sm font-medium text-white/60">MRP</span>
+                </p>
                 <Link
-                  href="/products"
-                  className="mt-5 flex items-center justify-between rounded-md border border-white/80 px-5 py-2.5 text-[17px] font-semibold transition-colors hover:border-brand hover:bg-brand group-hover:border-brand group-hover:bg-brand"
+                  href="/contact"
+                  data-enquire={c.name}
+                  className="mt-4 flex items-center justify-between rounded-md border border-white/80 px-5 py-2.5 text-[17px] font-semibold transition-colors hover:border-brand hover:bg-brand group-hover:border-brand group-hover:bg-brand"
                 >
-                  View product <ArrowRight className="h-5 w-5" />
+                  Enquire now <ArrowRight className="h-5 w-5" />
                 </Link>
               </div>
             </article>
           ))}
-          {visible.length === 0 && (
-            <p className="text-white/70">No chimneys match this filter yet.</p>
-          )}
         </div>
       </div>
     </section>

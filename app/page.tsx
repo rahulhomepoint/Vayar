@@ -4,19 +4,30 @@ import FeaturedChimneys from "@/components/home/featured-chimneys"
 import WhyVayar from "@/components/home/why-vayar"
 import QuoteForm from "@/components/home/quote-form"
 import Testimonial from "@/components/home/testimonial"
+import Reviews from "@/components/home/reviews"
 import Faq from "@/components/home/faq"
 import ClosingCta from "@/components/home/closing-cta"
+import SectionBlend from "@/components/home/section-blend"
 
+// Blend colours are each section's background colour; photo layers fade into it at their edges (.fade-edges).
 export default function HomePage() {
   return (
     <main>
       <Hero />
+      <SectionBlend from="#221D19" to="#F0F0EE" />
       <Categories />
+      <SectionBlend from="#F0F0EE" to="#141519" />
       <FeaturedChimneys />
+      <SectionBlend from="#141519" to="#1B1E22" />
       <WhyVayar />
+      <SectionBlend from="#1B1E22" to="#EF5112" />
       <QuoteForm />
+      <SectionBlend from="#EF5112" to="#F6F1EA" />
       <Testimonial />
+      <Reviews />
+      <SectionBlend from="#F6F1EA" to="#F4F2EE" />
       <Faq />
+      <SectionBlend from="#F4F2EE" to="#2A201B" />
       <ClosingCta />
     </main>
   )

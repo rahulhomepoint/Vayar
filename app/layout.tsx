@@ -5,6 +5,7 @@ import "./globals.css"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import AOSInit from "@/components/aos-init"
+import EnquiryDialog from "@/components/enquiry-dialog"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -38,6 +39,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+        <EnquiryDialog />
         <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
       </body>
     </html>

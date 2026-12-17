@@ -1,44 +1,54 @@
 import Link from "next/link"
 
+// From md up the section keeps the reference's 2000:1012 ratio and sizes everything
+// in vw, so the text always sits below the chimney instead of over it.
 export default function ClosingCta() {
   return (
-    <section className="relative overflow-hidden bg-[#231C17] text-white">
+    <section className="relative overflow-hidden bg-[#2A201B] text-[#FFF8EE] md:aspect-[2000/1012]">
       <img
-        src="/images/home/bottom-cta.jpg"
+        src="/images/home/closing-bg.webp"
         alt=""
-        className="absolute inset-x-0 top-0 h-[360px] w-full object-cover object-top sm:h-auto"
+        className="block w-full [mask-image:linear-gradient(to_bottom,transparent,black_96px,black_70%,transparent)] md:absolute md:inset-x-0 md:top-0"
       />
       <div
-        className="absolute inset-x-0 top-0 h-[360px] bg-gradient-to-b from-transparent via-transparent to-[#231C17] sm:h-[28vw] sm:max-h-[360px]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(ellipse_70%_60%_at_50%_100%,rgba(196,96,28,0.45),transparent_70%)]"
         aria-hidden
       />
 
-      <div className="relative mx-auto max-w-[1280px] px-5 pb-16 pt-[300px] text-center sm:pt-[min(27vw,350px)]">
-        <h2 className="font-heading text-4xl font-bold sm:text-[64px]">Bring better air home.</h2>
-        <p className="mt-2 text-lg text-white/90 sm:text-[22px]">
+      <div className="relative px-5 pb-16 pt-6 text-center md:absolute md:inset-x-0 md:top-[28.1vw] md:px-0 md:pb-0 md:pt-0">
+        <h2 className="font-heading text-[34px] font-bold leading-tight tracking-[-0.01em] md:text-[4.75vw] md:leading-[1.15]">
+          Bring better air home.
+        </h2>
+        <p className="mt-2 text-lg text-white/90 md:mt-[0.1vw] md:text-[1.7vw]">
           Explore kitchen chimneys made for everyday Indian cooking.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-6">
+
+        <div className="mt-8 flex flex-wrap justify-center gap-4 md:mt-[2.15vw] md:gap-[1.8vw]">
           <Link
-            href="/products"
-            className="rounded-lg bg-brand px-12 py-3.5 font-heading text-2xl font-semibold transition-colors hover:bg-brand-dark"
+            href="/#featured"
+            className="flex items-center justify-center rounded-lg bg-brand px-10 py-3.5 font-heading text-xl font-semibold text-white transition-colors hover:bg-brand-dark md:h-[4.4vw] md:w-[20.9vw] md:rounded-[0.8vw] md:p-0 md:text-[1.69vw]"
           >
             Shop chimneys
           </Link>
           <Link
-            href="#quote"
-            className="rounded-lg border-2 border-white/80 px-11 py-3 font-heading text-2xl font-medium transition-colors hover:bg-white/10"
+            href="/contact"
+            data-enquire=""
+            className="flex items-center justify-center rounded-lg border-2 border-white/85 px-10 py-3 font-heading text-xl font-medium transition-colors hover:bg-white/10 md:h-[4.4vw] md:w-[20.1vw] md:rounded-[0.8vw] md:border-[0.1vw] md:p-0 md:text-[1.69vw]"
           >
             Talk to an expert
           </Link>
         </div>
-        <p className="mt-7 text-lg text-white/90 sm:text-xl">
-          Made in India <span className="mx-3 text-brand">/</span> Expert support{" "}
-          <span className="mx-3 text-brand">/</span> Pan-India delivery
+
+        <p className="mt-7 font-heading text-base text-white/90 md:mt-[1.6vw] md:text-[1.4vw]">
+          Made in India <span className="mx-2 text-brand md:mx-[1.1vw]">/</span> Expert support{" "}
+          <span className="mx-2 text-brand md:mx-[1.1vw]">/</span> Pan-India delivery
         </p>
       </div>
-      <div className="h-px bg-gradient-to-r from-transparent via-brand to-transparent shadow-[0_0_24px_4px_rgba(245,101,15,0.6)]" />
-      <div className="h-8 bg-[#1a1512]" />
+
+      <div className="relative h-8 md:absolute md:inset-x-0 md:bottom-0 md:h-[2.5vw]">
+        <div className="h-px bg-[#E07A26] shadow-[0_0_18px_3px_rgba(224,122,38,0.55)]" />
+        <div className="h-full bg-gradient-to-b from-[#20160E] to-[#110D0C]" />
+      </div>
     </section>
   )
 }
