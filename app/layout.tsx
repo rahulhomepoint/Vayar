@@ -17,9 +17,9 @@ const montserrat = Montserrat({
 })
 
 export const metadata: Metadata = {
-  title: "Aluma Products Co. - Premium Aluminum Solutions",
+  title: "Vayar.in - Kitchen Chimneys Made in India",
   description:
-    "Leading manufacturer of aluminum pipes, chimneys, and custom fabrications. Quality products with 20+ years of experience.",
+    "Powerful kitchen chimneys designed for modern Indian homes, plus pipe systems and custom fabrication. 20+ years, made in India.",
     generator: 'v0.dev'
 }
 

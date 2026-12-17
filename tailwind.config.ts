@@ -53,6 +53,17 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        brand: {
+          DEFAULT: "#F5650F",
+          dark: "#E0540A",
+          deep: "#EF5112",
+        },
+        ink: {
+          DEFAULT: "#141519",
+          warm: "#221D19",
+          soft: "#1B1E22",
+        },
+        cream: "#F7EDE3",
         red: {
           600: "#C62828",
           700: "#B71C1C",

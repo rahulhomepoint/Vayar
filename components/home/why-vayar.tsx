@@ -1,0 +1,73 @@
+import { CookingPot, Headset, Wind } from "lucide-react"
+
+const features = [
+  {
+    icon: Wind,
+    title: "Powerful extraction",
+    body: "High suction performance that quickly clears smoke, steam and strong cooking odours.",
+  },
+  {
+    icon: CookingPot,
+    title: "Built for Indian cooking",
+    body: "Designed to handle tadka, frying and high-heat, everyday Indian meals.",
+  },
+  {
+    icon: Headset,
+    title: "Support that stays close",
+    body: "A responsive, nationwide support team for a smoother, worry-free ownership.",
+  },
+]
+
+const stats = [
+  { lead: "20+", rest: " years", accentLead: true },
+  { lead: "Made in ", rest: "India", accentLead: false },
+  { lead: "Expert ", rest: "support", accentLead: false },
+]
+
+export default function WhyVayar() {
+  return (
+    <section id="about" className="grid scroll-mt-20 bg-ink-soft text-white lg:grid-cols-[51%_49%]">
+      <div
+        className="min-h-[320px] bg-cover bg-center sm:min-h-[480px]"
+        style={{ backgroundImage: "url(/images/home/feature.jpg)" }}
+        role="img"
+        aria-label="Close-up of a Vayar curved-glass chimney with lights on"
+      />
+
+      <div className="px-6 py-12 sm:px-12 lg:px-14 lg:py-12">
+        <h2 className="border-l-[6px] border-brand pl-7 font-heading text-4xl font-bold leading-[1.05] sm:text-[54px]">
+          Made for better
+          <br />
+          kitchens.
+        </h2>
+
+        <ul className="mt-10">
+          {features.map(({ icon: Icon, title, body }, i) => (
+            <li
+              key={title}
+              className={`flex items-center gap-6 py-6 sm:gap-10 ${i < features.length - 1 ? "border-b border-white/15" : ""}`}
+            >
+              <Icon className="h-12 w-12 shrink-0 text-brand sm:ml-4" strokeWidth={1.5} />
+              <div className="border-l border-white/25 pl-6 sm:pl-8">
+                <h3 className="font-heading text-2xl font-bold sm:text-[28px]">{title}</h3>
+                <p className="mt-1 text-[17px] leading-snug text-white/85">{body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 flex flex-wrap items-center gap-y-3 font-heading text-xl font-semibold xl:text-[22px]">
+          {stats.map((s, i) => (
+            <div key={s.rest} className="flex items-center">
+              {i > 0 && <span className="mx-4 h-10 w-px bg-white/25" aria-hidden />}
+              <span className="whitespace-pre">
+                <span className={s.accentLead ? "text-brand" : ""}>{s.lead}</span>
+                <span className={s.accentLead ? "font-medium" : "text-brand"}>{s.rest}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
