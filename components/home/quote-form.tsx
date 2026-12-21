@@ -55,13 +55,13 @@ export default function QuoteForm() {
         aria-hidden
       />
       <div
-        className="fade-edges absolute inset-0 hidden bg-cover bg-left-bottom lg:block"
+        className="fade-edges absolute inset-0 hidden bg-cover bg-[left_30%] lg:block"
         style={{ backgroundImage: "url(/images/home/cta-bg.webp)" }}
         aria-hidden
       />
 
-      <div className="relative mx-auto grid max-w-[1280px] gap-6 px-5 pb-[46vw] pt-10 text-center max-lg:min-h-[177.7vw] sm:px-8 lg:min-h-[min(56.25vw,820px)] lg:grid-cols-[1fr_500px] lg:items-center lg:gap-10 lg:py-12 lg:pr-9 lg:text-left">
-        <div className="relative self-start lg:pl-24 lg:pt-10">
+      <div className="relative mx-auto grid max-w-[1280px] gap-6 px-5 pb-[46vw] pt-10 text-center max-lg:min-h-[177.7vw] sm:px-8 lg:min-h-[min(56.25vw,90svh)] lg:grid-cols-[1fr_500px] lg:items-center lg:gap-10 lg:py-3 lg:pr-9 lg:text-left">
+        <div className="relative self-start lg:pl-24 lg:pt-6">
           <h2 className="font-heading text-[44px] font-bold leading-[0.95] sm:text-[88px]">
             Need the
             <br />
@@ -74,12 +74,12 @@ export default function QuoteForm() {
 
         <form
           onSubmit={handleSubmit}
-          className="relative mx-auto w-full max-w-[400px] self-start rounded-3xl bg-[#F9F2EA] p-5 text-left text-ink shadow-2xl sm:p-8 lg:max-w-none lg:self-center lg:p-12"
+          className="relative mx-auto w-full max-w-[400px] self-start rounded-3xl bg-[#F9F2EA] p-5 text-left text-ink shadow-2xl sm:p-8 lg:max-w-none lg:self-center lg:px-8 lg:py-6"
         >
           <Field label="Name" icon={<User className={iconClass} />}>
             <input name="name" required autoComplete="name" placeholder="Enter your name" className={fieldClass} />
           </Field>
-          <Field label="Work email" icon={<Mail className={iconClass} />} className="mt-4 sm:mt-5">
+          <Field label="Work email" icon={<Mail className={iconClass} />} className="mt-4 sm:mt-5 lg:mt-3">
             <input
               name="email"
               type="email"
@@ -89,7 +89,7 @@ export default function QuoteForm() {
               className={fieldClass}
             />
           </Field>
-          <Field label="Kitchen size" icon={<Ruler className={iconClass} />} className="mt-4 sm:mt-5">
+          <Field label="Kitchen size" icon={<Ruler className={iconClass} />} className="mt-4 sm:mt-5 lg:mt-3">
             <select name="kitchenSize" required defaultValue="" className={`${fieldClass} appearance-none`}>
               <option value="" disabled>
                 Select kitchen size
@@ -116,20 +116,20 @@ export default function QuoteForm() {
             </select>
             <ChevronDown className={chevronClass} />
           </Field>
-          <label className="mt-5 hidden text-lg font-semibold lg:block">
+          <label className="mt-5 hidden text-lg font-semibold lg:mt-3 lg:block">
             What do you need?
-            <textarea name="message" rows={3} className={`${fieldClass} resize-y`} />
+            <textarea name="message" rows={2} className={`${fieldClass} resize-y`} />
           </label>
 
           <button
             type="submit"
-            className="mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#FF7A0F] to-brand py-3.5 font-heading text-xl font-bold text-white shadow-lg shadow-brand/30 transition-opacity hover:opacity-90 sm:mt-7 sm:text-2xl lg:rounded-lg lg:bg-none lg:bg-brand lg:shadow-none"
+            className="mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#FF7A0F] to-brand py-3.5 font-heading text-xl font-bold text-white shadow-lg shadow-brand/30 transition-opacity hover:opacity-90 sm:mt-7 sm:text-2xl lg:mt-5 lg:rounded-lg lg:bg-none lg:bg-brand lg:shadow-none"
           >
             Request a quote <ArrowRight className="h-6 w-6 lg:hidden" />
           </button>
 
           <p
-            className="mt-5 flex items-center justify-center gap-3 text-[15px] leading-snug sm:mt-6 sm:text-lg lg:items-start lg:justify-start"
+            className="mt-5 flex items-center justify-center gap-3 text-[15px] leading-snug sm:mt-6 lg:mt-4 sm:text-lg lg:items-start lg:justify-start"
             role="status"
           >
             {sent ? (

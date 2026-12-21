@@ -11,19 +11,19 @@ const badges = [
 // buttons in one row below it; from md up the copy sits left of the landscape photo.
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-ink-warm text-white max-md:aspect-[941/1672] md:min-h-[min(56.25vw,860px)]">
+    <section className="relative overflow-hidden bg-ink-warm text-white max-md:aspect-[941/1672] md:flex md:min-h-[min(56.25vw,90svh)] md:items-center">
       <div
         className="fade-edges absolute inset-0 bg-cover bg-bottom md:hidden"
         style={{ backgroundImage: "url(/images/home/hero-mobile.webp)" }}
         aria-hidden
       />
       <div
-        className="fade-edges absolute inset-0 hidden bg-cover bg-bottom md:block"
+        className="fade-edges absolute inset-0 hidden bg-cover bg-center md:block"
         style={{ backgroundImage: "url(/images/home/hero-bg.webp)" }}
         aria-hidden
       />
 
-      <div className="relative mx-auto flex max-w-[1280px] flex-col px-4 pb-6 pt-8 text-center max-md:absolute max-md:inset-0 sm:px-8 md:block md:px-8 md:pb-48 md:pt-12 md:text-left lg:px-12">
+      <div className="relative mx-auto flex max-w-[1280px] flex-col px-4 pb-6 pt-8 text-center max-md:absolute max-md:inset-0 sm:px-8 md:block md:w-full md:px-8 md:py-10 md:text-left lg:px-12">
         <p className="mx-auto rounded-full bg-brand px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-ink sm:text-sm md:mx-0 md:flex md:items-center md:gap-4 md:rounded-none md:bg-transparent md:p-0 md:text-lg md:font-normal md:text-white/90">
           <span className="hidden h-1 w-14 rounded-full bg-brand md:block" aria-hidden />
           Kitchen chimneys / Made in India

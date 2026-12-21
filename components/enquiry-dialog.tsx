@@ -14,6 +14,7 @@ const products = [
   "Vayar Evox (BLDC)",
   "Vayar Zenix (Touch/Motion)",
   "Pipe systems / ducting",
+  "Spare parts",
   "Custom fabrication",
   "Not sure yet",
 ]

@@ -63,6 +63,9 @@ export default function Navbar() {
               </div>
             </div>
           ))}
+          <Link href="/parts" className="py-6 text-[17px] text-white/90 transition-colors hover:text-brand">
+            Spare parts
+          </Link>
           <Link href="/contact" className="py-6 text-[17px] text-white/90 transition-colors hover:text-brand">
             Contact us
           </Link>
@@ -108,8 +111,15 @@ export default function Navbar() {
             </div>
           ))}
           <Link
-            href="/contact"
+            href="/parts"
             className="mt-4 block border-t border-white/10 pt-4 text-white/90 hover:text-brand"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Spare parts
+          </Link>
+          <Link
+            href="/contact"
+            className="mt-3 block text-white/90 hover:text-brand"
             onClick={() => setIsMenuOpen(false)}
           >
             Contact us

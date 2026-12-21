@@ -1,5 +1,6 @@
 import Hero from "@/components/home/hero"
 import Categories from "@/components/home/categories"
+import PartsSlider from "@/components/home/parts-slider"
 import FeaturedChimneys from "@/components/home/featured-chimneys"
 import WhyVayar from "@/components/home/why-vayar"
 import QuoteForm from "@/components/home/quote-form"
@@ -16,6 +17,7 @@ export default function HomePage() {
       <Hero />
       <SectionBlend from="#221D19" to="#F0F0EE" />
       <Categories />
+      <PartsSlider />
       <SectionBlend from="#F0F0EE" to="#141519" />
       <FeaturedChimneys />
       <SectionBlend from="#141519" to="#1B1E22" />

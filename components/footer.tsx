@@ -10,6 +10,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
     title: "Shop",
     links: [
       { label: "Kitchen chimneys", href: "/#featured" },
+      { label: "Spare parts", href: "/parts" },
       { label: "Pipe systems", href: "/contact", enquire: "Pipe systems" },
       { label: "Custom fabrication", href: "/contact", enquire: "Custom fabrication" },
       { label: "Get a quote", href: "/contact", enquire: "" },

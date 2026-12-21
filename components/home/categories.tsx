@@ -12,7 +12,7 @@ export function SectionHeading({
 }) {
   return (
     <div className={`border-l-[6px] border-brand pl-5 sm:pl-7 ${className}`}>
-      <h2 className="font-sans text-4xl font-bold tracking-tight sm:text-5xl lg:text-[60px] lg:leading-[1.05]">
+      <h2 className="font-sans text-4xl font-bold tracking-tight sm:text-5xl lg:text-[52px] lg:leading-[1.05] xl:text-[60px]">
         {title}
       </h2>
       {subtitle && <p className="mt-2 text-lg sm:text-2xl">{subtitle}</p>}
@@ -46,7 +46,7 @@ export default function Categories() {
         <SectionHeading title="Find the right fit." subtitle="From everyday kitchen air to custom industrial systems." />
       </div>
 
-      <div className="mx-auto mt-12 grid max-w-[1280px] gap-3 px-5 sm:px-5 md:grid-cols-2 lg:grid-cols-[46fr_29.5fr_22.5fr]">
+      <div className="mx-auto mt-12 grid max-w-[1280px] lg:mt-8 gap-3 px-5 sm:px-5 md:grid-cols-2 lg:grid-cols-[46fr_29.5fr_22.5fr]">
         {cards.map((card) => (
           <Link
             key={card.title}
@@ -54,17 +54,17 @@ export default function Categories() {
             data-enquire={card.enquire}
             className="group flex flex-col bg-[#F4F4F2]"
           >
-            <div className="aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-[356px]">
+            <div className="aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-[min(356px,30svh)]">
               <img
                 src={card.image}
                 alt={card.title}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="h-full w-full object-cover object-[center_15%] transition-transform duration-500 group-hover:scale-105"
               />
             </div>
             <div className="flex flex-1 flex-col px-5 pb-6 pt-4">
-              <h3 className="font-heading text-3xl font-bold sm:text-[34px]">{card.title}</h3>
-              <p className="mt-2 text-[17px] text-ink/80">{card.body}</p>
-              <span className="mt-auto inline-flex items-center gap-3 pt-6 text-lg font-semibold text-brand">
+              <h3 className="font-heading text-3xl font-bold sm:text-[34px] lg:text-[26px] xl:text-[34px]">{card.title}</h3>
+              <p className="mt-2 text-[17px] text-ink/80 lg:text-[15px] xl:text-[17px]">{card.body}</p>
+              <span className="mt-auto inline-flex items-center gap-3 pt-6 text-lg font-semibold text-brand lg:pt-4 lg:text-base xl:pt-6 xl:text-lg">
                 {card.cta} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </span>
             </div>
@@ -74,7 +74,7 @@ export default function Categories() {
         <Link
           href="/contact"
           data-enquire="Custom fabrication"
-          className="group flex min-h-[540px] flex-col bg-[#F55301] bg-[length:auto_62%] lg:min-h-[480px] lg:bg-contain bg-center bg-no-repeat p-6 text-white md:col-span-2 lg:col-span-1"
+          className="group flex min-h-[540px] flex-col bg-[#F55301] bg-[length:auto_62%] lg:min-h-0 lg:bg-[length:auto_46%] lg:bg-[center_48%] bg-center bg-no-repeat p-6 text-white md:col-span-2 lg:col-span-1"
           style={{ backgroundImage: "url(/images/home/cat-fabrication.webp)" }}
         >
           <h3 className="font-heading text-3xl font-bold leading-none sm:text-[36px]">Custom fabrication</h3>
