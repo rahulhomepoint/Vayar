@@ -1,4 +1,5 @@
 import { CookingPot, Headset, Wind } from "lucide-react"
+import { serviceStatesText } from "@/lib/service-area"
 
 const features = [
   {
@@ -14,7 +15,7 @@ const features = [
   {
     icon: Headset,
     title: "Support that stays close",
-    body: "A responsive, nationwide support team for a smoother, worry-free ownership.",
+    body: `A responsive support team across ${serviceStatesText}.`,
   },
 ]
 

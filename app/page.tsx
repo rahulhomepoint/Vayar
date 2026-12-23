@@ -17,12 +17,13 @@ export default function HomePage() {
       <Hero />
       <SectionBlend from="#221D19" to="#F0F0EE" />
       <Categories />
-      <PartsSlider />
       <SectionBlend from="#F0F0EE" to="#141519" />
       <FeaturedChimneys />
       <SectionBlend from="#141519" to="#1B1E22" />
       <WhyVayar />
-      <SectionBlend from="#1B1E22" to="#EF5112" />
+      <SectionBlend from="#1B1E22" to="#F0F0EE" />
+      <PartsSlider />
+      <SectionBlend from="#F0F0EE" to="#EF5112" />
       <QuoteForm />
       <SectionBlend from="#EF5112" to="#F6F1EA" />
       <Testimonial />

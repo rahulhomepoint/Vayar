@@ -5,19 +5,19 @@ const reviews = [
   {
     quote: "Frying and tadka smoke clears in minutes. The kitchen walls stay clean now, and it is quieter than our old chimney.",
     name: "Rohit M.",
-    city: "Pune",
+    city: "Patna, Bihar",
     model: "Vayar Evox",
   },
   {
     quote: "The team measured our hob over the phone and suggested the right width. Installation guidance was clear and quick.",
     name: "Priya K.",
-    city: "Hyderabad",
+    city: "Ranchi, Jharkhand",
     model: "Vayar Zenix",
   },
   {
     quote: "Looks premium in our open kitchen and the push buttons are simple for everyone at home to use.",
     name: "Sandeep & Meera",
-    city: "Jaipur",
+    city: "Bhubaneswar, Odisha",
     model: "Vayar Elix",
   },
 ]

@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { CalendarDays, Headset, MapPin, Truck } from "lucide-react"
 import { Logo } from "@/components/navbar"
+import { serviceStates, serviceStatesText } from "@/lib/service-area"
 
 // `enquire` links open the site-wide enquiry popup (see enquiry-dialog.tsx); href is the no-JS fallback.
 type FooterLink = { label: string; href: string; enquire?: string }
@@ -40,7 +41,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
 const promises = [
   { icon: CalendarDays, label: "20+ years" },
   { icon: MapPin, label: "Made in India" },
-  { icon: Truck, label: "Pan-India delivery" },
+  { icon: Truck, label: `Delivery in ${serviceStates.length} states` },
   { icon: Headset, label: "Expert support" },
 ]
 
@@ -51,7 +52,8 @@ export default function Footer() {
         <div>
           <Logo className="text-[32px]" />
           <p className="mt-4 max-w-xs text-[17px] leading-relaxed text-white/70">
-            Powerful kitchen chimneys, pipe systems and custom fabrication for modern Indian homes.
+            Powerful kitchen chimneys, pipe systems and custom fabrication for modern homes in{" "}
+            {serviceStatesText}.
           </p>
           <Link
             href="/contact"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import LegalPage from "@/components/legal-page"
+import { serviceStatesText } from "@/lib/service-area"
 
 export const metadata: Metadata = { title: "Shipping Policy | Vayar.in" }
 
@@ -8,11 +9,16 @@ export default function ShippingPolicyPage() {
     <LegalPage
       title="Shipping Policy"
       intro="How and when your Vayar order reaches you."
-      updated="17 December 2026"
+      updated="23 December 2026"
       sections={[
         {
           heading: "Where we deliver",
-          body: <p>We deliver across India. If your pin code is hard to reach, our team will contact you to confirm.</p>,
+          body: (
+            <p>
+              We currently deliver only in {serviceStatesText}. If your pin code in these states is hard to reach, our
+              team will contact you to confirm.
+            </p>
+          ),
         },
         {
           heading: "Dispatch and delivery time",

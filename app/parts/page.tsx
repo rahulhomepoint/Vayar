@@ -4,7 +4,7 @@ import PartsCatalogue from "@/components/parts-catalogue"
 
 export const metadata: Metadata = {
   title: "Chimney Spare Parts | Vayar.in",
-  description: "Motors, blowers, lights, oil collectors, pipes and other spare parts for kitchen chimneys.",
+  description: "Oil channels, oil collectors, pipes, lights, blowers and other spare parts for kitchen chimneys.",
 }
 
 export default function PartsPage() {
@@ -23,7 +23,7 @@ export default function PartsPage() {
             Chimney spare parts
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-white/80">
-            Motors, blowers, lights, oil collectors, pipes and more. Tell us the part you need and we&apos;ll confirm
+            Oil channels, oil collectors, pipes, lights, blowers and more. Tell us the part you need and we&apos;ll confirm
             fit and price.
           </p>
         </div>

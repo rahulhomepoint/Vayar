@@ -1,7 +1,6 @@
 import { partImage, type Part } from "@/lib/parts"
 
-// One spare part: photo on white (the photo carries the part's printed label),
-// its category and name.
+// One spare part: photo on white, its category and name.
 export default function PartCard({
   part,
   className = "",

@@ -48,7 +48,7 @@ export default function Testimonial() {
             ))}
           </div>
           <figcaption className="mt-2 font-heading text-lg md:mt-[calc(var(--u)*1)] md:text-[length:calc(var(--u)*1.65)]">
-            <strong className="font-bold">Ananya S.</strong> / Bengaluru
+            <strong className="font-bold">Ananya S.</strong> / Kolkata, West Bengal
           </figcaption>
         </figure>
 

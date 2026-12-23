@@ -49,9 +49,10 @@ export default function QuoteForm() {
 
   return (
     <section id="quote" className="relative scroll-mt-20 overflow-hidden bg-[#EF5112] text-white">
+      {/* The gradient repeats the photo's top row, so no line shows where a taller form outgrows the photo. */}
       <div
         className="fade-edges absolute inset-0 lg:hidden"
-        style={{ backgroundImage: "url(/images/home/cta-bg-mobile.webp), linear-gradient(135deg, #F7840F, #F45A0C 55%, #E8380C)", backgroundSize: "100% auto, cover", backgroundPosition: "bottom", backgroundRepeat: "no-repeat" }}
+        style={{ backgroundImage: "url(/images/home/cta-bg-mobile.webp), linear-gradient(to right, #FB890C, #FB730F 25%, #F95B0C 50%, #F64D0B 75%, #EC3109)", backgroundSize: "100% auto, cover", backgroundPosition: "bottom", backgroundRepeat: "no-repeat" }}
         aria-hidden
       />
       <div

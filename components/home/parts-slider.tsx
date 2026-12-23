@@ -41,12 +41,12 @@ export default function PartsSlider() {
     "flex h-11 w-11 items-center justify-center rounded-full border border-ink/25 bg-white text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white"
 
   return (
-    <section id="parts" className="scroll-mt-20 bg-[#F0F0EE] py-10 text-ink lg:py-4">
+    <section id="parts" className="scroll-mt-20 bg-[#F0F0EE] py-10 text-ink md:py-12">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="border-l-[6px] border-brand pl-5 sm:pl-7">
             <h2 className="font-sans text-4xl font-bold tracking-tight sm:text-5xl lg:text-[44px]">Spare parts</h2>
-            <p className="mt-2 text-lg sm:text-xl">Motors, blowers, lights, pipes and more for your chimney.</p>
+            <p className="mt-2 text-lg sm:text-xl">Oil channels, pipes, lights, blowers and more for your chimney.</p>
           </div>
           <div className="flex items-center gap-3">
             <button type="button" aria-label="Previous parts" onClick={() => step(-1)} className={arrow}>

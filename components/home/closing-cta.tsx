@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react"
 import Link from "next/link"
+import { serviceStates } from "@/lib/service-area"
 
 // From md up the section keeps the reference's 2000:1012 ratio and sizes everything
 // in vw, so the text always sits below the chimney instead of over it.
@@ -43,7 +44,7 @@ export default function ClosingCta() {
 
         <p className="mt-7 font-heading text-base text-white/90 md:mt-[calc(var(--u)*1.6)] md:text-[length:calc(var(--u)*1.4)]">
           Made in India <span className="mx-2 text-brand md:mx-[calc(var(--u)*1.1)]">/</span> Expert support{" "}
-          <span className="mx-2 text-brand md:mx-[calc(var(--u)*1.1)]">/</span> Pan-India delivery
+          <span className="mx-2 text-brand md:mx-[calc(var(--u)*1.1)]">/</span> Delivery in {serviceStates.length} states
         </p>
       </div>
 

@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { SectionHeading } from "@/components/home/categories"
+import { serviceStatesText } from "@/lib/service-area"
 
 const faqs = [
   {
@@ -18,7 +19,7 @@ const faqs = [
   },
   {
     q: "What is the delivery timeline?",
-    a: "Most orders ship within 2–3 business days and arrive within a week, with pan-India delivery.",
+    a: `Most orders ship within 2–3 business days and arrive within a week. We deliver in ${serviceStatesText}.`,
   },
   {
     q: "How do I clean and maintain the chimney?",

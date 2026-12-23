@@ -6,6 +6,7 @@ import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import AOSInit from "@/components/aos-init"
 import EnquiryDialog from "@/components/enquiry-dialog"
+import { serviceStatesText } from "@/lib/service-area"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -20,7 +21,7 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   title: "Vayar.in - Kitchen Chimneys Made in India",
   description:
-    "Powerful kitchen chimneys designed for modern Indian homes, plus pipe systems and custom fabrication. 20+ years, made in India.",
+    `Kitchen chimneys, spare parts, pipe systems and custom fabrication, made in India. Delivery in ${serviceStatesText}.`,
     generator: 'v0.dev'
 }
 

@@ -15,7 +15,7 @@ const menus: { label: string; items: { label: string; href: string; enquire?: st
     ],
   },
   {
-    label: "Custom fabrication",
+    label: "Custom orders",
     items: [
       { label: "Pipe systems", href: "/contact", enquire: "Pipe systems" },
       { label: "Ducting & ventilation", href: "/contact", enquire: "Pipe systems" },

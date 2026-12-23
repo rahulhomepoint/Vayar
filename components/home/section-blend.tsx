@@ -47,6 +47,8 @@ export default function SectionBlend({ from, to }: { from: string; to: string })
       <div
         className="absolute inset-y-0 -inset-x-16 opacity-50 blur-2xl"
         style={{
+          // The blur spreads past the strip; fade it out before the strip's ends cut it into a line.
+          maskImage: "linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent)",
           background: haze
             .map(([x, y, w, h]) => `radial-gradient(${w}% ${h}% at ${x}% ${y}%, ${from}, ${from}00)`)
             .join(", "),
