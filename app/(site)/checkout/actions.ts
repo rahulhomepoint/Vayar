@@ -4,6 +4,7 @@ import type { ResultSetHeader, RowDataPacket } from "mysql2/promise"
 import { revalidatePath, revalidateTag } from "next/cache"
 import { getProducts, PRODUCTS_TAG } from "@/lib/catalogue"
 import { databaseConfigured, db } from "@/lib/db"
+import { phoneText } from "@/lib/contact"
 import { StockError, takeStock } from "@/lib/orders"
 import { serviceStates } from "@/lib/service-area"
 
@@ -15,7 +16,7 @@ const ORDERS_PER_HOUR = 5
 // `cart` is JSON of [productId, quantity][]; `total` is what the customer saw.
 // Prices always come from the database, never from the browser.
 export async function placeOrder(_state: CheckoutResult, form: FormData): Promise<CheckoutResult> {
-  if (!databaseConfigured()) return { error: "Online ordering is not open yet. Please call us to order." }
+  if (!databaseConfigured()) return { error: `Online ordering is not open yet. Please call us on ${phoneText} to order.` }
   const text = (name: string) => String(form.get(name) ?? "").trim()
 
   const token = text("token")
@@ -70,7 +71,7 @@ export async function placeOrder(_state: CheckoutResult, form: FormData): Promis
       "SELECT COUNT(*) AS n FROM orders WHERE mobile = ? AND created_at > NOW() - INTERVAL 1 HOUR",
       [mobile],
     )
-    if (recent.n >= ORDERS_PER_HOUR) return { error: "Too many orders from this number. Please call us instead." }
+    if (recent.n >= ORDERS_PER_HOUR) return { error: `Too many orders from this number. Please call us on ${phoneText} instead.` }
 
     await connection.beginTransaction()
     const [order] = await connection.execute<ResultSetHeader>(
@@ -93,7 +94,7 @@ export async function placeOrder(_state: CheckoutResult, form: FormData): Promis
     if ((e as { code?: string }).code === "ER_DUP_ENTRY") return { placed: token }
     if (e instanceof StockError) return { error: e.message }
     console.error("Order failed", e)
-    return { error: "Your order could not be saved. Please try again, or call us." }
+    return { error: `Your order could not be saved. Please try again, or call us on ${phoneText}.` }
   } finally {
     connection.release()
   }

@@ -1,3 +1,4 @@
+import { phoneHref, phoneText } from "@/lib/contact"
 import Link from "next/link"
 import type { ReactNode } from "react"
 
@@ -47,7 +48,13 @@ export default function LegalPage({
 
         <div className="mt-14 rounded-2xl bg-white/70 p-6 sm:p-8">
           <h2 className="font-heading text-xl font-bold">Questions about this policy?</h2>
-          <p className="mt-2 text-ink/75">Our team is happy to help.</p>
+          <p className="mt-2 text-ink/75">
+            Our team is happy to help. Call{" "}
+            <a href={phoneHref} className="whitespace-nowrap font-semibold text-ink hover:text-brand">
+              {phoneText}
+            </a>
+            .
+          </p>
           <Link
             href="/contact"
             data-enquire=""

@@ -1,6 +1,7 @@
 import Link from "next/link"
-import { CalendarDays, Headset, MapPin, Truck } from "lucide-react"
+import { CalendarDays, Headset, Mail, MapPin, Phone, Truck } from "lucide-react"
 import { Logo } from "@/components/navbar"
+import { address, email, mapHref, phoneHref, phoneText } from "@/lib/contact"
 import { serviceStates, serviceStatesText } from "@/lib/service-area"
 
 // `enquire` links open the site-wide enquiry popup (see enquiry-dialog.tsx); href is the no-JS fallback.
@@ -56,6 +57,23 @@ export default function Footer() {
             Powerful kitchen chimneys, pipe systems and custom fabrication for modern homes in{" "}
             {serviceStatesText}.
           </p>
+          <a href={phoneHref} className="mt-5 flex w-fit items-center gap-2.5 text-lg font-semibold hover:text-brand">
+            <Phone className="h-5 w-5 text-brand" aria-hidden />
+            {phoneText}
+          </a>
+          <a href={`mailto:${email}`} className="mt-2.5 flex w-fit items-center gap-2.5 text-white/85 hover:text-brand">
+            <Mail className="h-5 w-5 shrink-0 text-brand" aria-hidden />
+            <span className="break-all">{email}</span>
+          </a>
+          <a
+            href={mapHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2.5 flex w-fit items-center gap-2.5 text-white/85 hover:text-brand"
+          >
+            <MapPin className="h-5 w-5 shrink-0 text-brand" aria-hidden />
+            {address}
+          </a>
           <Link
             href="/contact"
             data-enquire=""

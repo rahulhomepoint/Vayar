@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { MapPin, Phone, Mail, Clock } from "lucide-react"
+import { address, email, mapEmbed, mapHref, phoneHref, phoneText } from "@/lib/contact"
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -25,7 +26,7 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen overflow-x-clip bg-gray-50">
       <AOSInit />
       {/* Breadcrumbs */}
       <div className="bg-white border-b">
@@ -121,13 +122,14 @@ export default function ContactPage() {
                   <MapPin className="h-6 w-6 text-red-600 mt-1" />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Our Address</h3>
-                    <p className="text-gray-600">
-                      123 Industrial Road
-                      <br />
-                      Kolkata, West Bengal
-                      <br />
-                      India - 700001
-                    </p>
+                    <a
+                      href={mapHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gray-600 hover:text-red-600"
+                    >
+                      {address}
+                    </a>
                   </div>
                 </div>
               </CardContent>
@@ -139,8 +141,9 @@ export default function ContactPage() {
                   <Phone className="h-6 w-6 text-red-600 mt-1" />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Phone</h3>
-                    <p className="text-gray-600">+91-33-1234-5678</p>
-                    <p className="text-gray-600">+91-33-8765-4321</p>
+                    <a href={phoneHref} className="text-gray-600 hover:text-red-600">
+                      {phoneText}
+                    </a>
                   </div>
                 </div>
               </CardContent>
@@ -152,8 +155,9 @@ export default function ContactPage() {
                   <Mail className="h-6 w-6 text-red-600 mt-1" />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Email</h3>
-                    <p className="text-gray-600">info@alumaproducts.com</p>
-                    <p className="text-gray-600">sales@alumaproducts.com</p>
+                    <a href={`mailto:${email}`} className="break-all text-gray-600 hover:text-red-600">
+                      {email}
+                    </a>
                   </div>
                 </div>
               </CardContent>
@@ -179,9 +183,12 @@ export default function ContactPage() {
         <div className="mt-16">
           <Card data-aos="fade-up" data-aos-delay="400">
             <CardContent className="p-0">
-              <div className="h-96 bg-gray-200 rounded-lg flex items-center justify-center">
-                <p className="text-gray-500">Interactive Map would be integrated here</p>
-              </div>
+              <iframe
+                src={mapEmbed}
+                title={`Map of ${address}`}
+                loading="lazy"
+                className="block h-96 w-full rounded-lg border-0 bg-gray-200"
+              />
             </CardContent>
           </Card>
         </div>
