@@ -1,24 +1,18 @@
 "use client"
 
-import Link from "next/link"
+import QuantityStepper from "@/components/shop/quantity-stepper"
 import { setQuantity, useCart } from "@/lib/cart"
 import type { Product } from "@/lib/catalogue"
 import { outOfStock } from "@/lib/stock"
 
 const base = "rounded-lg text-center font-semibold transition-colors"
 
-// Becomes a link to the cart once the product is in it. Nothing for products without a price.
+// Becomes a quantity control once the product is in the cart. Nothing for products without a price.
 export default function AddToCart({ product, className = "" }: { product: Product; className?: string }) {
-  const inCart = Boolean(useCart()[product.id])
+  const quantity = useCart()[product.id]
   if (product.price === null) return null
   if (outOfStock(product)) return <span className={`${base} border border-current opacity-60 ${className}`}>Out of stock</span>
-  if (inCart) {
-    return (
-      <Link href="/cart" className={`${base} border border-brand text-brand hover:bg-brand hover:text-white ${className}`}>
-        View cart
-      </Link>
-    )
-  }
+  if (quantity) return <QuantityStepper product={product} quantity={quantity} removable className="min-w-28 border-brand" />
   return (
     <button
       type="button"

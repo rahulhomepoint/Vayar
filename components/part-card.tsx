@@ -38,7 +38,7 @@ export default function PartCard({
         </h3>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
           <Price product={part} className="text-lg" />
-          <AddToCart product={part} className="px-3 py-1.5 text-sm" />
+          <AddToCart product={part} className="px-3 py-2 text-sm" />
         </div>
       </div>
     </article>

@@ -1,11 +1,10 @@
 "use client"
 
 import Link from "next/link"
-import { Minus, Plus, Trash2 } from "lucide-react"
-import { lineProblem, MAX_QUANTITY, setQuantity, useCartLines } from "@/lib/cart"
+import { Trash2 } from "lucide-react"
+import QuantityStepper from "@/components/shop/quantity-stepper"
+import { lineProblem, setQuantity, useCartLines } from "@/lib/cart"
 import { inr } from "@/lib/money"
-
-const step = "flex h-9 w-9 items-center justify-center hover:text-brand disabled:opacity-30"
 
 export function EmptyCart() {
   return (
@@ -56,27 +55,7 @@ export default function CartView() {
                 {problem && <p className="text-sm font-semibold text-red-700">{problem}</p>}
               </div>
               <div className="ml-auto flex items-center gap-4">
-                <div className="flex items-center rounded-lg border border-ink/20">
-                  <button
-                    className={step}
-                    aria-label={`One less ${p.name}`}
-                    disabled={quantity <= 1}
-                    onClick={() => setQuantity(p.id, quantity - 1)}
-                  >
-                    <Minus className="h-4 w-4" />
-                  </button>
-                  <span className="w-7 text-center font-semibold" aria-label={`Quantity of ${p.name}`}>
-                    {quantity}
-                  </span>
-                  <button
-                    className={step}
-                    aria-label={`One more ${p.name}`}
-                    disabled={quantity >= Math.min(MAX_QUANTITY, p.stock ?? MAX_QUANTITY)}
-                    onClick={() => setQuantity(p.id, quantity + 1)}
-                  >
-                    <Plus className="h-4 w-4" />
-                  </button>
-                </div>
+                <QuantityStepper product={p} quantity={quantity} className="border-ink/20" />
                 <span className="w-20 text-right font-semibold">{inr((p.price ?? 0) * quantity)}</span>
                 <button
                   aria-label={`Remove ${p.name}`}
