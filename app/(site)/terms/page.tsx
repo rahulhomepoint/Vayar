@@ -1,8 +1,12 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import LegalPage from "@/components/legal-page"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "Terms & Conditions | Vayar.in" }
+export const metadata = pageMetadata({
+  title: "Terms & Conditions",
+  description: "The terms that apply when you use the Vayar.in website and buy kitchen chimneys and spare parts from us.",
+  path: "/terms",
+})
 
 export default function TermsPage() {
   return (

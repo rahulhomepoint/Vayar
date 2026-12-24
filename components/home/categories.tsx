@@ -58,6 +58,7 @@ export default function Categories() {
               <img
                 src={card.image}
                 alt={card.title}
+                loading="lazy"
                 className="h-full w-full object-cover object-[center_15%] transition-transform duration-500 group-hover:scale-105"
               />
             </div>

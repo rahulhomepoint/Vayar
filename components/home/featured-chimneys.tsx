@@ -3,6 +3,7 @@
 import { useRef, useState } from "react"
 import Link from "next/link"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { productPath } from "@/lib/product-path"
 import type { Product } from "@/lib/catalogue"
 import AddToCart from "@/components/shop/add-to-cart"
 import NumberBadge from "@/components/shop/number-badge"
@@ -81,20 +82,21 @@ export default function FeaturedChimneys({ chimneys }: { chimneys: Product[] }) 
             >
               <NumberBadge number={i + 1} />
               <Link
-                href={`/product/${c.id}`}
+                href={productPath(c)}
                 className="relative block aspect-[6/5] bg-cover bg-bottom lg:aspect-[2/1]"
                 style={{ backgroundImage: "url(/images/home/product-wall.webp)" }}
               >
                 <img
                   src={c.image}
-                  alt={c.name}
+                  alt={`${c.name}, ${c.category} kitchen chimney`}
+                  loading="lazy"
                   className="absolute left-1/2 top-0 max-h-[80%] w-[80%] -translate-x-1/2 object-contain object-top drop-shadow-[0_18px_22px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:-translate-y-1"
                 />
               </Link>
               <div className="flex flex-1 flex-col px-5 pb-5 pt-4 lg:pb-4 lg:pt-3">
                 <p className="text-sm uppercase tracking-[0.12em] text-white/65">{c.category}</p>
                 <h3 className="mt-1 font-heading text-2xl font-semibold">
-                  <Link href={`/product/${c.id}`} className="hover:text-brand">
+                  <Link href={productPath(c)} className="hover:text-brand">
                     {c.name}
                   </Link>
                 </h3>

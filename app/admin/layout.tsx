@@ -5,7 +5,7 @@ import AdminLoader from "@/components/admin/admin-loader"
 import AdminTheme from "@/components/admin/admin-theme"
 
 export const metadata: Metadata = {
-  title: "Admin | Vayar.in",
+  title: "Admin",
   robots: { index: false, follow: false },
 }
 

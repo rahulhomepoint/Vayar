@@ -7,7 +7,7 @@ import { inr } from "@/lib/money"
 import { orderStatuses } from "@/lib/order-status"
 import { getOrderByToken, orderDate, orderNumber } from "@/lib/orders"
 
-export const metadata: Metadata = { title: "Your order | Vayar.in", robots: { index: false }, referrer: "no-referrer" }
+export const metadata: Metadata = { title: "Your order", robots: { index: false }, referrer: "no-referrer" }
 
 // Anyone with this private link can open it, so it leaves out the address and full number.
 export default async function OrderPage({ params }: { params: Promise<{ token: string }> }) {

@@ -1,8 +1,12 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import LegalPage from "@/components/legal-page"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "Privacy Policy | Vayar.in" }
+export const metadata = pageMetadata({
+  title: "Privacy Policy",
+  description: "How Vayar.in collects, uses and protects the personal information you share when you order or send an enquiry.",
+  path: "/privacy-policy",
+})
 
 export default function PrivacyPolicyPage() {
   return (

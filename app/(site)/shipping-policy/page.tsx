@@ -1,8 +1,12 @@
-import type { Metadata } from "next"
 import LegalPage from "@/components/legal-page"
+import { pageMetadata } from "@/lib/seo"
 import { serviceStatesText } from "@/lib/service-area"
 
-export const metadata: Metadata = { title: "Shipping Policy | Vayar.in" }
+export const metadata = pageMetadata({
+  title: "Shipping Policy",
+  description: `Where and how Vayar.in delivers kitchen chimneys and spare parts in ${serviceStatesText}.`,
+  path: "/shipping-policy",
+})
 
 export default function ShippingPolicyPage() {
   return (

@@ -5,7 +5,7 @@ import { address, email, mapHref, phoneHref, phoneText } from "@/lib/contact"
 import { serviceStates, serviceStatesText } from "@/lib/service-area"
 
 // `enquire` links open the site-wide enquiry popup (see enquiry-dialog.tsx); href is the no-JS fallback.
-type FooterLink = { label: string; href: string; enquire?: string }
+type FooterLink = { label: string; href: string; enquire?: string; rel?: string }
 
 const columns: { title: string; links: FooterLink[] }[] = [
   {
@@ -25,7 +25,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: "Customer reviews", href: "/#reviews" },
       { label: "FAQs", href: "/#faq" },
       { label: "Contact us", href: "/contact" },
-      { label: "Admin login", href: "/admin" },
+      { label: "Admin login", href: "/admin", rel: "nofollow" },
     ],
   },
   {
@@ -93,6 +93,7 @@ export default function Footer() {
                   <Link
                     href={link.href}
                     data-enquire={link.enquire}
+                    rel={link.rel}
                     className="text-[16px] text-white/75 transition-colors hover:text-brand"
                   >
                     {link.label}

@@ -15,6 +15,7 @@ export default function Testimonial() {
       <img
         src="/images/home/testimonial-bg.webp"
         alt=""
+        loading="lazy"
         className="fade-edges-top aspect-[4/3] w-full object-cover object-[75%_center] md:hidden"
       />
 

@@ -1,8 +1,12 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import LegalPage from "@/components/legal-page"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "Warranty Policy | Vayar.in" }
+export const metadata = pageMetadata({
+  title: "Warranty Policy",
+  description: "What the warranty on Vayar kitchen chimneys and spare parts covers, what it does not, and how to claim it.",
+  path: "/warranty",
+})
 
 export default function WarrantyPage() {
   return (

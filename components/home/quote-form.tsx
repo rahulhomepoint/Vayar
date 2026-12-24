@@ -1,7 +1,9 @@
 "use client"
 
-import { useState, type FormEvent, type ReactNode } from "react"
-import { ArrowRight, ChevronDown, CircleCheck, Mail, Ruler, ShieldCheck, User, Wind } from "lucide-react"
+import { useEffect, useRef, type ReactNode } from "react"
+import { ArrowRight, ChevronDown, CircleCheck, Mail, Ruler, ShieldCheck, TriangleAlert, User, Wind } from "lucide-react"
+import SpamTrap from "@/components/spam-trap"
+import { useMessageForm } from "@/hooks/use-message-form"
 
 // Below lg the section follows the phone mockup: portrait photo, centred copy, a
 // narrower card with icons in the fields and a requirement picker. From lg up it
@@ -38,14 +40,12 @@ const iconClass = "h-5 w-5"
 const chevronClass = "pointer-events-none absolute right-3.5 top-1/2 mt-[3px] h-5 w-5 -translate-y-1/2 sm:mt-1"
 
 export default function QuoteForm() {
-  const [sent, setSent] = useState(false)
+  const { state, sent, error, pending, onSubmit } = useMessageForm("quote")
+  const form = useRef<HTMLFormElement>(null)
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    // No quote backend exists yet: confirm locally until one is wired up.
-    setSent(true)
-    e.currentTarget.reset()
-  }
+  useEffect(() => {
+    if (sent) form.current?.reset()
+  }, [state, sent])
 
   return (
     <section id="quote" className="relative scroll-mt-20 overflow-hidden bg-[#EF5112] text-white">
@@ -74,17 +74,19 @@ export default function QuoteForm() {
         </div>
 
         <form
-          onSubmit={handleSubmit}
+          ref={form}
+          onSubmit={onSubmit}
           className="relative mx-auto w-full max-w-[400px] self-start rounded-3xl bg-[#F9F2EA] p-5 text-left text-ink shadow-2xl sm:p-8 lg:max-w-none lg:self-center lg:px-8 lg:py-6"
         >
           <Field label="Name" icon={<User className={iconClass} />}>
-            <input name="name" required autoComplete="name" placeholder="Enter your name" className={fieldClass} />
+            <input name="name" required maxLength={100} autoComplete="name" placeholder="Enter your name" className={fieldClass} />
           </Field>
           <Field label="Work email" icon={<Mail className={iconClass} />} className="mt-4 sm:mt-5 lg:mt-3">
             <input
               name="email"
               type="email"
               required
+              maxLength={150}
               autoComplete="email"
               placeholder="Enter your work email"
               className={fieldClass}
@@ -119,21 +121,28 @@ export default function QuoteForm() {
           </Field>
           <label className="mt-5 hidden text-lg font-semibold lg:mt-3 lg:block">
             What do you need?
-            <textarea name="message" rows={2} className={`${fieldClass} resize-y`} />
+            <textarea name="message" rows={2} maxLength={3000} className={`${fieldClass} resize-y`} />
           </label>
 
+          <SpamTrap />
           <button
             type="submit"
-            className="mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#FF7A0F] to-brand py-3.5 font-heading text-xl font-bold text-white shadow-lg shadow-brand/30 transition-opacity hover:opacity-90 sm:mt-7 sm:text-2xl lg:mt-5 lg:rounded-lg lg:bg-none lg:bg-brand lg:shadow-none"
+            disabled={pending}
+            className="mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#FF7A0F] to-brand py-3.5 font-heading text-xl font-bold text-white shadow-lg shadow-brand/30 transition-opacity hover:opacity-90 disabled:opacity-60 sm:mt-7 sm:text-2xl lg:mt-5 lg:rounded-lg lg:bg-none lg:bg-brand lg:shadow-none"
           >
-            Request a quote <ArrowRight className="h-6 w-6 lg:hidden" />
+            {pending ? "Sending..." : "Request a quote"} <ArrowRight className="h-6 w-6 lg:hidden" />
           </button>
 
           <p
             className="mt-5 flex items-center justify-center gap-3 text-[15px] leading-snug sm:mt-6 lg:mt-4 sm:text-lg lg:items-start lg:justify-start"
             role="status"
           >
-            {sent ? (
+            {error ? (
+              <>
+                <TriangleAlert className="h-6 w-6 shrink-0 text-red-700" strokeWidth={1.75} aria-hidden />
+                <span className="text-base text-red-700">{error}</span>
+              </>
+            ) : sent ? (
               <>
                 <CircleCheck className="h-6 w-6 shrink-0 text-brand lg:mt-0.5 lg:h-7 lg:w-7 lg:text-ink" strokeWidth={1.75} />
                 Thanks! A Vayar specialist will be in touch shortly.

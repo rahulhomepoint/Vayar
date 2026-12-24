@@ -1,17 +1,21 @@
-import type { Metadata } from "next"
 import Link from "next/link"
+import JsonLd from "@/components/json-ld"
 import PartsCatalogue from "@/components/parts-catalogue"
 import { listProducts } from "@/lib/catalogue"
+import { breadcrumbData, pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Chimney Spare Parts | Vayar.in",
-  description: "Oil channels, oil collectors, pipes, lights, blowers and other spare parts for kitchen chimneys.",
-}
+export const metadata = pageMetadata({
+  title: "Chimney Spare Parts Online",
+  description:
+    "Oil channels, oil collectors, pipes, lights, filters, blowers and other kitchen chimney spare parts. Cash on delivery from Vayar.in, Kolkata.",
+  path: "/parts",
+})
 
 export default async function PartsPage() {
   const parts = await listProducts("part")
   return (
     <main className="bg-[#F4F2EE] text-ink">
+      <JsonLd data={breadcrumbData({ name: "Spare parts", path: "/parts" })} />
       <header className="bg-ink-warm px-5 pb-12 pt-14 text-white sm:px-8">
         <div className="mx-auto max-w-[1280px]">
           <nav className="text-sm text-white/60" aria-label="Breadcrumb">

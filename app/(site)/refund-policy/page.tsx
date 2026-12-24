@@ -1,8 +1,12 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import LegalPage from "@/components/legal-page"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "Returns & Refunds | Vayar.in" }
+export const metadata = pageMetadata({
+  title: "Returns & Refunds",
+  description: "How to return a kitchen chimney or spare part bought on Vayar.in, and how refunds work if something is wrong.",
+  path: "/refund-policy",
+})
 
 export default function RefundPolicyPage() {
   return (

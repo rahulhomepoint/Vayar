@@ -1,34 +1,49 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { notFound } from "next/navigation"
+import { notFound, permanentRedirect } from "next/navigation"
 import { cache } from "react"
+import JsonLd from "@/components/json-ld"
 import AddToCart from "@/components/shop/add-to-cart"
 import BuyNow from "@/components/shop/buy-now"
 import Price from "@/components/shop/price"
 import { getProduct } from "@/lib/catalogue"
+import { productPath } from "@/lib/product-path"
+import { breadcrumbData, productData, productMetadata } from "@/lib/seo"
 import { serviceStatesText } from "@/lib/service-area"
 import { outOfStock } from "@/lib/stock"
 
 type Props = { params: Promise<{ id: string }> }
 
-const find = cache(async (id: string) => (/^\d{1,9}$/.test(id) ? getProduct(Number(id)) : undefined))
+// `id` is the product's number, then usually its name: see productPath.
+const find = cache(async (id: string) => {
+  const number = /^(\d{1,9})(-|$)/.exec(id)?.[1]
+  return number ? getProduct(Number(number)) : undefined
+})
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await find((await params).id)
-  return product
-    ? { title: `${product.name} | Vayar.in`, description: product.body || `${product.name}, ${product.category}. Vayar.in.` }
-    : {}
+  return product ? productMetadata(product) : {}
 }
 
 export default async function ProductPage({ params }: Props) {
-  const product = await find((await params).id)
+  const { id } = await params
+  const product = await find(id)
   if (!product) notFound()
+  const path = productPath(product)
+  if (path !== `/product/${id}`) permanentRedirect(path)
   const isChimney = product.kind === "chimney"
   const list = isChimney ? { href: "/#featured", label: "Kitchen chimneys" } : { href: "/parts", label: "Spare parts" }
   const button = "min-w-40 rounded-lg px-6 py-3"
 
   return (
     <main className="bg-[#F4F2EE] px-5 py-8 text-ink sm:px-8 sm:py-12">
+      <JsonLd data={productData(product)} />
+      <JsonLd
+        data={breadcrumbData(...(isChimney ? [] : [{ name: list.label, path: list.href }]), {
+          name: product.name,
+          path,
+        })}
+      />
       <div className="mx-auto max-w-[1100px]">
         <nav className="text-sm text-ink/65" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-brand">
@@ -44,7 +59,12 @@ export default async function ProductPage({ params }: Props) {
             className="aspect-square overflow-hidden rounded-2xl border border-ink/10 bg-white bg-cover bg-bottom p-6"
             style={isChimney ? { backgroundImage: "url(/images/home/product-wall.webp)" } : undefined}
           >
-            <img src={product.image} alt={product.name} className="h-full w-full object-contain" />
+            <img
+              src={product.image}
+              alt={`${product.name}, ${product.category}`}
+              fetchPriority="high"
+              className="h-full w-full object-contain"
+            />
           </div>
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand">{product.category}</p>

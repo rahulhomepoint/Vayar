@@ -12,6 +12,15 @@ const badges = [
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-ink-warm text-white max-md:aspect-[941/1672] md:flex md:min-h-[min(56.25vw,90svh)] md:items-center">
+      {/* The photo is the first big thing on the page: start loading it before the CSS asks for it. */}
+      <link
+        rel="preload"
+        as="image"
+        href="/images/home/hero-mobile.webp"
+        media="(max-width: 767.98px)"
+        fetchPriority="high"
+      />
+      <link rel="preload" as="image" href="/images/home/hero-bg.webp" media="(min-width: 768px)" fetchPriority="high" />
       <div
         className="fade-edges absolute inset-0 bg-cover bg-bottom md:hidden"
         style={{ backgroundImage: "url(/images/home/hero-mobile.webp)" }}

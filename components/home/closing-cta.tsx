@@ -11,6 +11,9 @@ export default function ClosingCta() {
       <img
         src="/images/home/closing-bg.webp"
         alt=""
+        width={1810}
+        height={515}
+        loading="lazy"
         className="block w-full [mask-image:linear-gradient(to_bottom,transparent,black_96px,black_70%,transparent)] md:absolute md:left-1/2 md:top-0 md:w-[calc(var(--u)*100)] md:max-w-none md:-translate-x-1/2 md:[mask-composite:intersect] md:[mask-image:linear-gradient(to_bottom,transparent,black_96px,black_70%,transparent),linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
       />
       <div

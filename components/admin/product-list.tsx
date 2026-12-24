@@ -17,6 +17,7 @@ import IconAction from "@/components/admin/icon-action"
 import Toast from "@/components/admin/toast"
 import VisibilityButton from "@/components/admin/visibility-button"
 import { useFadeIn } from "@/hooks/use-fade-in"
+import { productPath } from "@/lib/product-path"
 import type { Category, Kind, Product } from "@/lib/catalogue"
 import { inr } from "@/lib/money"
 import { lowStock, outOfStock } from "@/lib/stock"
@@ -280,7 +281,7 @@ export default function ProductList({
                 <IconAction
                   tip={p.hidden ? "Hidden from website" : "View on website"}
                   label={`View ${p.name} on website`}
-                  href={`/product/${p.id}`}
+                  href={productPath(p)}
                   newTab
                   disabled={p.hidden}
                 >

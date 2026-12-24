@@ -9,13 +9,24 @@ import Reviews from "@/components/home/reviews"
 import Faq from "@/components/home/faq"
 import ClosingCta from "@/components/home/closing-cta"
 import SectionBlend from "@/components/home/section-blend"
+import JsonLd from "@/components/json-ld"
 import { listProducts } from "@/lib/catalogue"
+import { pageMetadata, storeData } from "@/lib/seo"
+import { serviceStatesText } from "@/lib/service-area"
+
+export const metadata = pageMetadata({
+  title: "Kitchen Chimneys & Spare Parts Online | Vayar.in",
+  description: `Buy kitchen chimneys made in India, chimney spare parts, pipes and custom fabrication. Cash on delivery in ${serviceStatesText}.`,
+  path: "/",
+  wholeTitle: true,
+})
 
 // Blend colours are each section's background colour; photo layers fade into it at their edges (.fade-edges).
 export default async function HomePage() {
   const [chimneys, parts] = await Promise.all([listProducts("chimney"), listProducts("part")])
   return (
     <main>
+      <JsonLd data={storeData} />
       <Hero />
       <SectionBlend from="#221D19" to="#F0F0EE" />
       <Categories />

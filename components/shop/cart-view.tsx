@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { Trash2 } from "lucide-react"
 import QuantityStepper from "@/components/shop/quantity-stepper"
+import { productPath } from "@/lib/product-path"
 import { lineProblem, setQuantity, useCartLines } from "@/lib/cart"
 import { inr } from "@/lib/money"
 
@@ -44,11 +45,11 @@ export default function CartView() {
           const problem = lineProblem(line)
           return (
             <li key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-3 p-4">
-              <Link href={`/product/${p.id}`}>
+              <Link href={productPath(p)}>
                 <img src={p.image} alt="" className="h-20 w-20 object-contain" />
               </Link>
               <div className="min-w-0 flex-1">
-                <Link href={`/product/${p.id}`} className="font-heading font-semibold hover:text-brand">
+                <Link href={productPath(p)} className="font-heading font-semibold hover:text-brand">
                   {p.name}
                 </Link>
                 <p className="text-sm text-ink/70">{p.price === null ? "Price on request" : `${inr(p.price)} each`}</p>
