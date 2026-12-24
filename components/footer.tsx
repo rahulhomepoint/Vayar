@@ -24,6 +24,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: "Customer reviews", href: "/#reviews" },
       { label: "FAQs", href: "/#faq" },
       { label: "Contact us", href: "/contact" },
+      { label: "Admin login", href: "/admin" },
     ],
   },
   {

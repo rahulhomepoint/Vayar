@@ -8,16 +8,7 @@ import { ChevronDown, CircleCheck, Mail, Phone, ShieldCheck, User, Wind, X } fro
 // instead of navigating (its href stays as the no-JS fallback); `data-enquire`
 // may name a product to preselect, e.g. data-enquire="Vayar Evox".
 
-const products = [
-  "Vayar Aurix (Disco)",
-  "Vayar Elix (Piano)",
-  "Vayar Evox (BLDC)",
-  "Vayar Zenix (Touch/Motion)",
-  "Pipe systems / ducting",
-  "Spare parts",
-  "Custom fabrication",
-  "Not sure yet",
-]
+const otherProducts = ["Pipe systems / ducting", "Spare parts", "Custom fabrication", "Not sure yet"]
 
 function Field({ label, icon, children }: { label: string; icon: ReactNode; children: ReactNode }) {
   return (
@@ -37,7 +28,9 @@ function Field({ label, icon, children }: { label: string; icon: ReactNode; chil
 const inputClass =
   "w-full min-w-0 appearance-none bg-transparent py-3 pl-3.5 pr-4 text-[15px] font-normal text-ink outline-none placeholder:text-ink/55"
 
-export default function EnquiryDialog() {
+// `chimneys` are labels such as "Vayar Aurix (Disco)".
+export default function EnquiryDialog({ chimneys }: { chimneys: string[] }) {
+  const products = [...chimneys, ...otherProducts]
   const [open, setOpen] = useState(false)
   const [product, setProduct] = useState("")
   const [sent, setSent] = useState(false)
@@ -49,14 +42,19 @@ export default function EnquiryDialog() {
       if (!trigger) return
       e.preventDefault()
       const wanted = trigger.dataset.enquire ?? ""
-      setProduct(products.find((p) => p.startsWith(wanted) && wanted) ?? "")
+      const options = [...chimneys, ...otherProducts]
+      setProduct(
+        (wanted &&
+          (options.find((p) => p.startsWith(`${wanted} (`)) ?? options.find((p) => p.startsWith(wanted)))) ||
+          "",
+      )
       setSent(false)
       setOpen(true)
     }
     // Capture phase: runs before next/link handles the click, and Link skips prevented clicks.
     document.addEventListener("click", onClick, true)
     return () => document.removeEventListener("click", onClick, true)
-  }, [])
+  }, [chimneys])
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()

@@ -9,20 +9,22 @@ import Reviews from "@/components/home/reviews"
 import Faq from "@/components/home/faq"
 import ClosingCta from "@/components/home/closing-cta"
 import SectionBlend from "@/components/home/section-blend"
+import { listProducts } from "@/lib/catalogue"
 
 // Blend colours are each section's background colour; photo layers fade into it at their edges (.fade-edges).
-export default function HomePage() {
+export default async function HomePage() {
+  const [chimneys, parts] = await Promise.all([listProducts("chimney"), listProducts("part")])
   return (
     <main>
       <Hero />
       <SectionBlend from="#221D19" to="#F0F0EE" />
       <Categories />
       <SectionBlend from="#F0F0EE" to="#141519" />
-      <FeaturedChimneys />
+      <FeaturedChimneys chimneys={chimneys} />
       <SectionBlend from="#141519" to="#1B1E22" />
       <WhyVayar />
       <SectionBlend from="#1B1E22" to="#F0F0EE" />
-      <PartsSlider />
+      <PartsSlider parts={parts} />
       <SectionBlend from="#F0F0EE" to="#EF5112" />
       <QuoteForm />
       <SectionBlend from="#EF5112" to="#F6F1EA" />

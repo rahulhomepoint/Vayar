@@ -1,13 +1,16 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import PartCard from "@/components/part-card"
-import { partCategories, parts } from "@/lib/parts"
+import { useFadeIn } from "@/hooks/use-fade-in"
+import type { Product } from "@/lib/catalogue"
 
-const filters = ["All parts", ...partCategories] as const
-
-export default function PartsCatalogue() {
-  const [active, setActive] = useState<(typeof filters)[number]>("All parts")
+export default function PartsCatalogue({ parts }: { parts: Product[] }) {
+  // Parts arrive in category order, so the filters do too.
+  const filters = ["All parts", ...new Set(parts.map((p) => p.category))]
+  const [active, setActive] = useState("All parts")
+  const grid = useRef<HTMLDivElement>(null)
+  useFadeIn(grid, active)
   const visible = parts.filter((p) => active === "All parts" || p.category === active)
 
   return (
@@ -28,10 +31,10 @@ export default function PartsCatalogue() {
           </button>
         ))}
       </div>
-      <p className="mt-5 text-sm text-ink/60">{visible.length} parts</p>
-      <div className="mt-3 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {visible.map((p) => (
-          <PartCard key={p.slug} part={p} />
+      <p className="mt-5 text-sm text-ink/60">{visible.length} {visible.length === 1 ? "part" : "parts"}</p>
+      <div ref={grid} className="mt-3 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {visible.map((p, i) => (
+          <PartCard key={p.id} part={p} number={i + 1} />
         ))}
       </div>
     </div>

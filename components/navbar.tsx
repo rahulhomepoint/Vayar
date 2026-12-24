@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ChevronDown, Menu, Search, ShoppingCart, User, X } from "lucide-react"
+import { ChevronDown, Menu, Search, User, X } from "lucide-react"
+import CartLink from "@/components/shop/cart-link"
 
 const menus: { label: string; items: { label: string; href: string; enquire?: string }[] }[] = [
   {
@@ -78,9 +79,7 @@ export default function Navbar() {
           <Link href="/contact" aria-label="Account" className="hidden hover:text-brand sm:block">
             <User className="h-6 w-6" />
           </Link>
-          <Link href="/#featured" aria-label="Cart" className="hover:text-brand">
-            <ShoppingCart className="h-6 w-6" />
-          </Link>
+          <CartLink />
           <button
             className="md:hidden"
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}

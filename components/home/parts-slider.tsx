@@ -4,30 +4,22 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 import PartCard from "@/components/part-card"
-import { partCategories, parts } from "@/lib/parts"
-
-// Two parts from each category, interleaved so the slides mix categories.
-const picks = [0, 1].flatMap((i) =>
-  partCategories.map((c) => parts.filter((p) => p.category === c)[i]).filter(Boolean),
-)
+import type { Product } from "@/lib/catalogue"
+import { stepByCard } from "@/lib/utils"
 
 const AUTOPLAY_MS = 3500
 
-export default function PartsSlider() {
+export default function PartsSlider({ parts }: { parts: Product[] }) {
+  // Two parts from each category, interleaved so the slides mix categories.
+  const categories = [...new Set(parts.map((p) => p.category))]
+  const picks = [0, 1].flatMap((i) =>
+    categories.map((c) => parts.filter((p) => p.category === c)[i]).filter(Boolean),
+  )
+
   const track = useRef<HTMLUListElement>(null)
   const [paused, setPaused] = useState(false)
 
-  // Move by one card; past either end, wrap to the other.
-  const step = (dir: 1 | -1) => {
-    const el = track.current
-    if (!el) return
-    const card = el.firstElementChild as HTMLElement | null
-    const by = card ? card.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "0") : el.clientWidth
-    const max = el.scrollWidth - el.clientWidth - 2
-    if (dir === 1 && el.scrollLeft >= max) el.scrollTo({ left: 0, behavior: "smooth" })
-    else if (dir === -1 && el.scrollLeft <= 2) el.scrollTo({ left: el.scrollWidth, behavior: "smooth" })
-    else el.scrollBy({ left: dir * by, behavior: "smooth" })
-  }
+  const step = (dir: 1 | -1) => stepByCard(track.current, dir)
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -68,12 +60,12 @@ export default function PartsSlider() {
           onTouchStart={() => setPaused(true)}
           className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:scroll-px-0 sm:px-0 lg:mt-6 [&::-webkit-scrollbar]:hidden"
         >
-          {picks.map((p) => (
+          {picks.map((p, i) => (
             <li
-              key={p.slug}
+              key={p.id}
               className="flex w-[70%] shrink-0 snap-start sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]"
             >
-              <PartCard part={p} className="w-full" imageClass="aspect-square lg:aspect-[6/5]" />
+              <PartCard part={p} number={i + 1} className="w-full" imageClass="aspect-square lg:aspect-[8/5]" />
             </li>
           ))}
         </ul>

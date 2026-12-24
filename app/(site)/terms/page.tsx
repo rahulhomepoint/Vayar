@@ -24,7 +24,7 @@ export default function TermsPage() {
           heading: "Products and prices",
           body: (
             <p>
-              Prices shown are MRPs in Indian rupees and include applicable taxes unless stated otherwise. Product
+              Prices are in Indian rupees and include applicable taxes unless stated otherwise. Product
               images are for illustration; actual finish may vary slightly. We may update prices and specifications
               without notice, but the price confirmed at the time of your order applies.
             </p>
