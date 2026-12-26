@@ -13,6 +13,7 @@ export type Product = {
   name: string
   categoryId: number
   category: string
+  categoryPosition: number
   image: string
   body: string
   mrp: number | null
@@ -36,7 +37,7 @@ export async function listCategories(kind: Kind) {
 }
 
 const selectProducts = `SELECT p.id, c.kind, p.name, p.category_id AS categoryId, c.name AS category,
-    p.image, p.body, p.mrp, p.price, p.stock, p.hidden
+    p.image, p.body, p.mrp, p.price, p.stock, p.hidden, c.position AS categoryPosition
   FROM products p JOIN categories c ON c.id = p.category_id`
 
 // Hidden products are left out unless asked for, so public pages cannot show or sell them.
@@ -44,7 +45,7 @@ type Options = { withHidden?: boolean }
 
 async function query(where: string, values: (string | number)[], { withHidden }: Options): Promise<Product[]> {
   const [rows] = await db().execute<(Product & RowDataPacket)[]>(
-    `${selectProducts} WHERE ${where}${withHidden ? "" : " AND NOT p.hidden"} ORDER BY c.position, c.id, p.id`,
+    `${selectProducts} WHERE ${where}${withHidden ? "" : " AND NOT p.hidden"} ORDER BY p.position, c.position, c.id, p.id`,
     values,
   )
   return rows.map((p) => ({ ...p, hidden: Boolean(p.hidden) }))
@@ -67,6 +68,7 @@ const starting = (): Product[] =>
                 id: i + 1,
                 kind,
                 categoryId,
+                categoryPosition: categoryId,
               },
             ]
           : [],
@@ -83,7 +85,7 @@ const publicList = unstable_cache((kind: Kind) => query("c.kind = ?", [kind], {}
   revalidate: 60,
 })
 
-// Grouped by category in display order, oldest first within each.
+// In the order set in the admin panel. Until then: by category, oldest first within each.
 export async function listProducts(kind: Kind, options: Options = {}) {
   if (!databaseConfigured()) return starting().filter((p) => p.kind === kind)
   return options.withHidden ? query("c.kind = ?", [kind], options) : publicList(kind)

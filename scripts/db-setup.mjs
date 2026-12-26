@@ -78,6 +78,10 @@ async function upgrade(db) {
     await db.query("ALTER TABLE products ADD hidden BOOLEAN NOT NULL DEFAULT FALSE")
     console.log("Added show and hide. All products are shown for now.")
   }
+  if (!(await has("products", "position"))) {
+    await db.query("ALTER TABLE products ADD position INT NOT NULL DEFAULT 0")
+    console.log("Added drag to reorder. The order stays as it was until you move a product.")
+  }
   if (!(await has("order_items", "from_stock"))) {
     await db.query("ALTER TABLE order_items ADD from_stock BOOLEAN NOT NULL DEFAULT FALSE")
   }

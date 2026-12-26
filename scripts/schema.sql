@@ -19,6 +19,8 @@ CREATE TABLE IF NOT EXISTS products (
   stock INT UNSIGNED NULL,
   -- Kept in the admin panel but not shown or sold on the website.
   hidden BOOLEAN NOT NULL DEFAULT FALSE,
+  -- Place in the list, set by dragging in the admin panel.
+  position INT NOT NULL DEFAULT 0,
   FOREIGN KEY (category_id) REFERENCES categories (id)
 ) DEFAULT CHARSET = utf8mb4;
 

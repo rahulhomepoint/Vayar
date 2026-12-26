@@ -6,8 +6,8 @@ import { useFadeIn } from "@/hooks/use-fade-in"
 import type { Product } from "@/lib/catalogue"
 
 export default function PartsCatalogue({ parts }: { parts: Product[] }) {
-  // Parts arrive in category order, so the filters do too.
-  const filters = ["All parts", ...new Set(parts.map((p) => p.category))]
+  const byCategory = [...parts].sort((a, b) => a.categoryPosition - b.categoryPosition)
+  const filters = ["All parts", ...new Set(byCategory.map((p) => p.category))]
   const [active, setActive] = useState("All parts")
   const grid = useRef<HTMLDivElement>(null)
   useFadeIn(grid, active)

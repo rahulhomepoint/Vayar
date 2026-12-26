@@ -178,7 +178,9 @@ export async function saveProduct(_state: FormState, form: FormData): Promise<Fo
       }
     } else {
       await db().execute(
-        "INSERT INTO products (category_id, name, image, body, mrp, price, stock) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        // A new product goes to the end of the list.
+        `INSERT INTO products (category_id, name, image, body, mrp, price, stock, position)
+         SELECT ?, ?, ?, ?, ?, ?, ?, COALESCE(MAX(position), 0) + 1 FROM products`,
         [categoryId, name, image, body, mrp, price, stock],
       )
     }
@@ -189,6 +191,29 @@ export async function saveProduct(_state: FormState, form: FormData): Promise<Fo
   if (upload && existing) await removePhoto(existing.image)
   refresh()
   redirect(`${listPath(kind)}?done=saved&id=${id ?? "new"}`)
+}
+
+// ids: every product of this kind, in its new order.
+export async function reorderProducts(kind: Kind, ids: number[]) {
+  await requireAdmin()
+  if (kind !== "chimney" && kind !== "part") throw new Error("Unknown product kind")
+  const connection = await db().getConnection()
+  try {
+    await connection.beginTransaction()
+    for (const [i, id] of ids.entries()) {
+      await connection.execute(
+        "UPDATE products p JOIN categories c ON c.id = p.category_id SET p.position = ? WHERE p.id = ? AND c.kind = ?",
+        [i + 1, Number(id) || 0, kind],
+      )
+    }
+    await connection.commit()
+  } catch (e) {
+    await connection.rollback()
+    throw e
+  } finally {
+    connection.release()
+  }
+  refresh()
 }
 
 export async function setProductHidden(form: FormData) {

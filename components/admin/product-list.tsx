@@ -10,8 +10,8 @@ import MenuItem from "@mui/material/MenuItem"
 import Paper from "@mui/material/Paper"
 import TextField from "@mui/material/TextField"
 import Typography from "@mui/material/Typography"
-import { ExternalLink, Pencil, Save, Search } from "lucide-react"
-import { deleteProduct, savePricesAndStock } from "@/app/admin/actions"
+import { ExternalLink, GripVertical, Pencil, Save, Search } from "lucide-react"
+import { deleteProduct, reorderProducts, savePricesAndStock } from "@/app/admin/actions"
 import ConfirmButton from "@/components/admin/confirm-button"
 import IconAction from "@/components/admin/icon-action"
 import Toast from "@/components/admin/toast"
@@ -77,10 +77,70 @@ export default function ProductList({
     return () => window.removeEventListener("beforeunload", warn)
   }, [changed])
 
+  // Product ids in the order on screen, ahead of the server while a move is saved.
+  const [order, setOrder] = useState<number[] | null>(null)
+  const [orderError, setOrderError] = useState(0)
+  const rank = new Map(order?.map((id, i) => [id, i]))
+  const sorted = [...products].sort((a, b) => (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity) || 0)
+
+  // Puts one product where another one is.
+  const move = (ids: number[], id: number, to: number) => {
+    const next = ids.filter((x) => x !== id)
+    next.splice(ids.indexOf(to), 0, id)
+    return next
+  }
+  const save = (ids: number[]) =>
+    startTransition(async () => {
+      try {
+        await reorderProducts(kind, ids)
+      } catch {
+        setOrder(null)
+        setOrderError((n) => n + 1)
+      }
+    })
+
+  // Pointer events instead of HTML drag and drop, which does not work on touch screens.
+  const drag = (id: number) => {
+    const start = sorted.map((p) => p.id)
+    let ids = start
+    const onMove = (e: PointerEvent) => {
+      if (e.clientY < 80) window.scrollBy(0, -20)
+      if (e.clientY > window.innerHeight - 80) window.scrollBy(0, 20)
+      const row = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("li[data-id]")
+      const to = Number(row?.dataset.id)
+      if (!to || to === id) return
+      ids = move(ids, id, to)
+      setOrder(ids)
+    }
+    const stop = () => {
+      window.removeEventListener("pointermove", onMove)
+      window.removeEventListener("pointerup", stop)
+      window.removeEventListener("pointercancel", stop)
+      if (ids !== start) save(ids)
+    }
+    window.addEventListener("pointermove", onMove)
+    window.addEventListener("pointerup", stop)
+    window.addEventListener("pointercancel", stop)
+  }
+
+  // Arrow keys on the handle move a row past its neighbour on screen.
+  const step = (id: number, by: number) => {
+    const visible = [...shown.keys()]
+    const to = visible[visible.indexOf(id) + by]
+    if (!to) return
+    const ids = move(
+      sorted.map((p) => p.id),
+      id,
+      to,
+    )
+    setOrder(ids)
+    save(ids)
+  }
+
   const words = search.toLowerCase().split(/\s+/).filter(Boolean)
   // Product id to serial number, counted from 1 over the rows on screen.
   const shown = new Map(
-    products
+    sorted
       .filter(
         (p) =>
           (!category || p.categoryId === category) &&
@@ -192,11 +252,12 @@ export default function ProductList({
             if ((e.target as unknown as HTMLInputElement).form === form.current) setChanged(true)
           }}
         >
-          {products.map((p) => (
+          {sorted.map((p) => (
             // Hidden instead of removed, so a price typed before searching is not lost.
             <Box
               component="li"
               key={p.id}
+              data-id={p.id}
               sx={{
                 display: shown.has(p.id) ? "grid" : "none",
                 gridTemplateColumns: columns,
@@ -211,6 +272,35 @@ export default function ProductList({
               }}
             >
               <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 1, lg: 2 }, minWidth: 0 }}>
+                <Box
+                  component="button"
+                  type="button"
+                  aria-label={`Move ${p.name}. Drag, or use the up and down arrow keys.`}
+                  title="Drag to reorder"
+                  onPointerDown={(e: React.PointerEvent) => {
+                    if (e.button !== 0) return
+                    e.preventDefault()
+                    drag(p.id)
+                  }}
+                  onKeyDown={(e: React.KeyboardEvent) => {
+                    if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return
+                    e.preventDefault()
+                    step(p.id, e.key === "ArrowUp" ? -1 : 1)
+                  }}
+                  sx={{
+                    display: "flex",
+                    flexShrink: 0,
+                    border: 0,
+                    p: 0.5,
+                    mx: -0.5,
+                    bgcolor: "transparent",
+                    color: "text.secondary",
+                    cursor: "grab",
+                    touchAction: "none",
+                  }}
+                >
+                  <GripVertical size={18} />
+                </Box>
                 <Typography variant="body2" color="textSecondary" sx={serial}>
                   #{shown.get(p.id)}
                 </Typography>
@@ -342,6 +432,7 @@ export default function ProductList({
           </Button>
         </Paper>
       )}
+      {orderError > 0 && <Toast key={`order-${orderError}`} error message="The new order was not saved. Try again." />}
       {state && saves > 0 && (
         <Toast
           key={saves}
